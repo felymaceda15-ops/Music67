@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music67 Player</title>
+  <style>
+    body {
+      background: #121212;
+      color: white;
+      font-family: Arial;
+      padding: 20px;
+    }
+    h1 { color: #1DB954; text-align: center; }
+    #nowPlaying {
+      text-align: center;
+      background: #1DB954;
+      color: black;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .track {
+      background: #282828;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .track img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .track-info { flex: 1; }
+    .track-info h3 { margin: 0 0 5px 0; font-size: 16px; }
+    audio { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>🎵 Music67</h1>
+  <div id="nowPlaying">Not Playing</div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Devil%20Img.png">
+    <div class="track-info">
+      <h3>Devil in disguise</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Devil%20in%20disguise"></audio>
+    </div>
+  </div>
+
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Sailor%20Img.png">
+    <div class="track-info">
+      <h3>Sailor Song</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Sailor%20Song"></audio>
+    </div>
+  </div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Shape%20Img.png">
+    <div class="track-info">
+      <h3>Shape of you</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Shape%20of%20you"></audio>
+    </div>
+  </div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Unhappy%20Img.png">
+    <div class="track-info">
+      <h3>Unhappy</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Unhappy"></audio>
+    </div>
+  </div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/bagyo%20Img.png">
+    <div class="track-info">
+      <h3>ako ang bagyo</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/ako%20ang%20bagyo"></audio>
+    </div>
+  </div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Blue%20Img.png">
+    <div class="track-info">
+      <h3>blue</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/blue"></audio>
+    </div>
+  </div>
+
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Her%20Img.png">
+    <div class="track-info">
+      <h3>her</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/her"></audio>
+    </div>
+  </div>
+  
+  <!-- Copy mo yung ibang 7 tracks dito, same format lang -->
+  <div class="track">
+    <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Sailor%20Img.png">
+    <div class="track-info">
+      <h3>Sailor Song</h3>
+      <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Sailor%20Song"></audio>
+    </div>
+  </div>
+
+<script>
+  const allAudios = document.querySelectorAll('audio');
+  const nowPlayingText = document.getElementById('nowPlaying');
+  
+  allAudios.forEach(audio => {
+    audio.addEventListener('play', () => {
+      // 1. Auto stop iba
+      allAudios.forEach(otherAudio => {
+        if (otherAudio !== audio) {
+          otherAudio.pause();
+          otherAudio.currentTime = 0;
+        }
+      });
+      
+      // 2. Update "Now Playing"
+      const songName = audio.closest('.track').querySelector('h3').innerText;
+      nowPlayingText.innerText = "Now Playing: " + songName;
+      
+      // 3. Background Play + Notification Controls
+      if ('mediaSession' in navigator) {
+        const img = audio.closest('.track').querySelector('img').src;
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: songName,
+          artist: 'felymaceda15-ops',
+          album: 'Music67',
+          artwork: [
+            { src: img, sizes: '512x512', type: 'image/png' }
+          ]
+        });
+        // Para gumana yung Next/Prev sa notification
+        navigator.mediaSession.setActionHandler('play', () => audio.play());
+        navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+      }
+    });
+    
+    audio.addEventListener('pause', () => {
+      if (audio.ended) {
+        nowPlayingText.innerText = "Not Playing";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
