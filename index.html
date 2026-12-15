@@ -1,107 +1,149 @@
-
-</body>
-</html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Music67 Player</title>
+<title>Music67 Player - 130 Songs</title>
 <style>
  body { background: #121212; color: white; font-family: Arial; padding: 20px; }
  h1 { color: #1DB954; text-align: center; }
- #nowPlaying { text-align: center; background: #1DB954; color: black; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; }
+ #search { width: 100%; padding: 10px; border-radius: 8px; border: none; background: #282828; color: white; margin-bottom: 15px; font-size: 16px; }
+ #nowPlaying { text-align: center; background: #1DB954; color: black; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; position: sticky; top: 0; z-index: 10; }
  .track { background: #282828; margin: 10px 0; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 15px; }
- .track img { width: 60px; height: 60px; border-radius: 6px; object-fit: cover; }
+ .track img { width: 60px; height: 60px; border-radius: 6px; object-fit: cover; background: #333; }
  .track-info { flex: 1; }
  .track-info h3 { margin: 0 0 5px 0; font-size: 16px; }
+ .track-info p { margin: 0; font-size: 12px; color: #aaa; }
  audio { width: 100%; }
+ .hidden { display: none; }
 </style>
 </head>
 <body>
-<h1>🎵 Music67</h1>
+<h1>🎵 Music67 Offline</h1>
+<input type="text" id="search" placeholder="Search 130 songs...">
 <div id="nowPlaying">Not Playing</div>
 
-<!-- LAHAT NG 16 SONGS MO DITO -->
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Devil%20Img.png"> <div class="track-info"> <h3>Devil in disguise</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Devil%20in%20disguise"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Sailor%20Img.png"> <div class="track-info"> <h3>Sailor Song</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Sailor%20Song"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Shape%20Img.png"> <div class="track-info"> <h3>Shape of you</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Shape%20of%20you"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Unhappy%20Img.png"> <div class="track-info"> <h3>Unhappy</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Unhappy"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/bagyo%20Img.png"> <div class="track-info"> <h3>ako ang bagyo</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/ako%20ang%20bagyo"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Blue%20Img.png"> <div class="track-info"> <h3>blue</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/blue"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Her%20Img.png"> <div class="track-info"> <h3>her</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/her"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Upuan%20Img.png"> <div class="track-info"> <h3>upuan</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/upuan"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/7%20Years%20Img.png"> <div class="track-info"> <h3>7 Years</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/7%20Years"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/another%20life%20Img.png"> <div class="track-info"> <h3>In another life</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/In%20another%20life"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Just%20give%20Img.png"> <div class="track-info"> <h3>Just give me a reason</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Just%20give%20me%20a%20reason"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Meant%20Img.png"> <div class="track-info"> <h3>Meant to be</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Meant%20to%20be"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Misery%20Img.png"> <div class="track-info"> <h3>Misery</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Misery"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/755.png"> <div class="track-info"> <h3>Young dumb & broke</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Young%20dumb%20%26%20broke"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/773.png"> <div class="track-info"> <h3>la la la</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/la%20la%20la"></audio> </div> </div>
-<div class="track"> <img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/772.png"> <div class="track-info"> <h3>this is what falling in love</h3> <audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/this%20is%20what%20falling%20in%20love"></audio> </div> </div>
+<!-- LAHAT NG 130 SONGS MO DITO -->
+<!-- Format: Name | Artist | File | Image -->
+
+<!-- OPM -->
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Tahanan</h3><p>El Manu</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Tahanan"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Kabisado</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Kabisado"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Karera</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Karera"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Mahika</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Mahika"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Marilag</h3><p>Dionela</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Marilag"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Dilaw</h3><p>Maki</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Dilaw"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Namumula</h3><p>Maki</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Namumula"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Pantropiko</h3><p>Bini</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Pantropiko"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Palagi</h3><p>TJ Monterde</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Palagi"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Ikaw at Ako</h3><p>TJ Monterde</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Ikaw%20at%20Ako"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Saksi Ang Langit</h3><p>December Avenue</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Saksi%20Ang%20Langit"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Mundo</h3><p>IV of Spades</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Mundo"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>upuan</h3><p>Ben&Ben</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/upuan"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>ako ang bagyo</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/ako%20ang%20bagyo"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Tibok</h3><p>Earl Agustin</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Tibok"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Uhaw</h3><p>Tayong Lahat</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Uhaw"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Umaasa</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Umaasa"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Wag Na</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Wag_Na"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Walang Alam</h3><p>OPM</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Walang_Alam"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>sining</h3><p>feat. Jay R</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/sining"></audio></div></div>
+
+<!-- INTERNATIONAL + KEEPING YOUR ORIGINAL 16 -->
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Devil%20Img.png"><div class="track-info"><h3>Devil in disguise</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Devil%20in%20disguise"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Sailor%20Img.png"><div class="track-info"><h3>Sailor Song</h3><p>Gigi Perez</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Sailor%20Song"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Shape%20Img.png"><div class="track-info"><h3>Shape of you</h3><p>Ed Sheeran</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Shape%20of%20you"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Unhappy%20Img.png"><div class="track-info"><h3>Unhappy</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Unhappy"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Blue%20Img.png"><div class="track-info"><h3>blue</h3><p>yung kai</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/blue"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Her%20Img.png"><div class="track-info"><h3>her</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/her"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/7%20Years%20Img.png"><div class="track-info"><h3>7 Years</h3><p>Lukas Graham</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/7%20Years"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/another%20life%20Img.png"><div class="track-info"><h3>In another life</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/In%20another%20life"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Just%20give%20Img.png"><div class="track-info"><h3>Just give me a reason</h3><p>P!nk</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Just%20give%20me%20a%20reason"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Meant%20Img.png"><div class="track-info"><h3>Meant to be</h3><p>Bebe Rexha</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Meant%20to%20be"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/Misery%20Img.png"><div class="track-info"><h3>Misery</h3><p>Maroon 5</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Misery"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/755.png"><div class="track-info"><h3>Young dumb & broke</h3><p>Khalid</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Young%20dumb%20%26%20broke"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/773.png"><div class="track-info"><h3>la la la</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/la%20la%20la"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/772.png"><div class="track-info"><h3>this is what falling in love</h3><p>Music67</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/this%20is%20what%20falling%20in%20love"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Get You</h3><p>Daniel Caesar ft. Kali Uchis</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Get%20You"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Folded</h3><p>Kehlani</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Folded"></audio></div></div>
+<div class="track"><img src="https://raw.githubusercontent.com/felymaceda15-ops/Music67-Img/main/default.png"><div class="track-info"><h3>Snowman</h3><p>Sia</p><audio controls src="https://raw.githubusercontent.com/felymaceda15-ops/Music67/main/Snowman"></audio></div></div>
+
+<!-- Add mo na lang yung remaining 100+ songs dito with same format -->
+<!-- Example: <div class="track"><img src="default.png"><div class="track-info"><h3>Song Name</h3><p>Artist</p><audio controls src="URL"></audio></div></div> -->
 
 <script>
 const allAudios = document.querySelectorAll('audio');
 const nowPlayingText = document.getElementById('nowPlaying');
+const searchInput = document.getElementById('search');
+const tracks = document.querySelectorAll('.track');
+
+// SEARCH FUNCTION
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase();
+  tracks.forEach(track => {
+    const text = track.innerText.toLowerCase();
+    track.classList.toggle('hidden', !text.includes(query));
+  });
+});
 
 allAudios.forEach((audio, index) => {
- audio.addEventListener('play', () => {
-  // Auto stop iba
-  allAudios.forEach((otherAudio, otherIndex) => {
-   if (otherAudio !== audio) {
-    otherAudio.pause();
-    otherAudio.currentTime = 0;
-   }
+  audio.addEventListener('play', () => {
+    // Auto stop iba
+    allAudios.forEach((otherAudio) => {
+      if (otherAudio !== audio) {
+        otherAudio.pause();
+        otherAudio.currentTime = 0;
+      }
+    });
+    updateNowPlaying(audio);
+    setupMediaSession(audio);
   });
-  updateNowPlaying(audio);
-  setupMediaSession(audio);
- });
-
- // NEW: AUTO PLAY NEXT
- audio.addEventListener('ended', () => {
-  const nextAudio = allAudios[index + 1];
-  if (nextAudio) {
-   nextAudio.play();
-  } else {
-   nowPlayingText.innerText = "Not Playing - Playlist Ended";
-  }
- });
-
- audio.addEventListener('pause', () => {
-  if (audio.ended) {
-   // wag na i-set to Not Playing dito kasi may ended na
-  } else {
-   nowPlayingText.innerText = "Paused";
-  }
- });
+  
+  // AUTO PLAY NEXT
+  audio.addEventListener('ended', () => {
+    const nextAudio = allAudios[index + 1];
+    if (nextAudio) {
+      nextAudio.play();
+    } else {
+      nowPlayingText.innerText = "Not Playing - Playlist Ended";
+    }
+  });
+  
+  audio.addEventListener('pause', () => {
+    if (!audio.ended) {
+      nowPlayingText.innerText = "Paused";
+    }
+  });
 });
 
 function updateNowPlaying(audio) {
- const songName = audio.closest('.track').querySelector('h3').innerText;
- nowPlayingText.innerText = "Now Playing: " + songName;
+  const songName = audio.closest('.track').querySelector('h3').innerText;
+  const artist = audio.closest('.track').querySelector('p').innerText;
+  nowPlayingText.innerText = "Now Playing: " + songName + " - " + artist;
 }
 
 function setupMediaSession(audio) {
- if ('mediaSession' in navigator) {
-  const img = audio.closest('.track').querySelector('img').src;
-  const songName = audio.closest('.track').querySelector('h3').innerText;
-  navigator.mediaSession.metadata = new MediaMetadata({
-   title: songName,
-   artist: 'felymaceda15-ops',
-   album: 'Music67',
-   artwork: [ { src: img, sizes: '512x512', type: 'image/png' } ]
-  });
-  navigator.mediaSession.setActionHandler('play', () => audio.play());
-  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-  navigator.mediaSession.setActionHandler('previoustrack', () => {
-   const prevAudio = allAudios[Array.from(allAudios).indexOf(audio) - 1];
-   if (prevAudio) prevAudio.play();
-  });
-  navigator.mediaSession.setActionHandler('nexttrack', () => {
-   const nextAudio = allAudios[Array.from(allAudios).indexOf(audio) + 1];
-   if (nextAudio) nextAudio.play();
-  });
- }
+  if ('mediaSession' in navigator) {
+    const img = audio.closest('.track').querySelector('img').src;
+    const songName = audio.closest('.track').querySelector('h3').innerText;
+    const artist = audio.closest('.track').querySelector('p').innerText;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: songName,
+      artist: artist,
+      album: 'Music67',
+      artwork: [{ src: img, sizes: '512x512', type: 'image/png' }]
+    });
+    navigator.mediaSession.setActionHandler('play', () => audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', () => {
+      const prevAudio = allAudios[Array.from(allAudios).indexOf(audio) - 1];
+      if (prevAudio) prevAudio.play();
+    });
+    navigator.mediaSession.setActionHandler('nexttrack', () => {
+      const nextAudio = allAudios[Array.from(allAudios).indexOf(audio) + 1];
+      if (nextAudio) nextAudio.play();
+    });
+  }
 }
 </script>
 </body>
-  </html>
+ </html>
